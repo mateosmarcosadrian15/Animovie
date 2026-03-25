@@ -1,0 +1,57 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Animovie.ViewModels"
+             xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+             xmlns:controls="clr-namespace:Material.Styles.Controls;assembly=Material.Styles"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             Width="800" Height="450"
+             x:Class="Animovie.Views.InicioApp"
+             x:DataType="vm:InicioAppModel">
+    
+    <Design.DataContext>
+        <vm:InicioAppModel/>
+    </Design.DataContext>
+    
+    <Grid RowDefinitions="*,150">
+        <Grid.Background>
+            <ImageBrush Source="avares://Animovie/Assets/fondo4.png"
+                        Stretch="UniformToFill"></ImageBrush>
+        </Grid.Background>
+        <Border Grid.Row="0" Background="Black"
+                CornerRadius="100" Width="205" Height="205"
+                VerticalAlignment="Bottom" Margin="0,0,0,10">
+            <Image Source="avares://Animovie/Assets/logo.png"
+                   Width="300" HorizontalAlignment="Center"/>
+        </Border>
+                    
+        <StackPanel Grid.Row="1" Orientation="Vertical"
+                    HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal">
+                <Button Theme="{StaticResource MaterialOutlineButton}" 
+                        Classes="light" Content="Juego de Siluetas" 
+                        ToolTip.Tip="Pulsa para jugar al juego de Siluetas;"
+                        Margin="0,0,15,0" CornerRadius="30"
+                        FontSize="17" Height="60" Width="200" Background="Black"
+                        BorderBrush="Red" BorderThickness="5"
+                        Command="{Binding NavegarSiluetasCommand}"/>
+                <Button Theme="{StaticResource MaterialOutlineButton}" 
+                        Classes="light" Content="Juego de Voz" 
+                        ToolTip.Tip="Pulsa para jugar al juego de Voz;"
+                        Margin="15,0,0,0" CornerRadius="30"
+                        FontSize="17" Height="60" Width="200" Background="Black"
+                        BorderBrush="Red" BorderThickness="5"
+                        Command="{Binding NavegarVocesCommand}"/>
+            </StackPanel>
+            
+            <TextBlock Text="Creado por Carlos Gómez y Adrián Mateos"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       FontWeight="Black" FontSize="17"
+                       Foreground="Black" Margin="0,16,0,0"/>
+        </StackPanel>
+        
+    </Grid>
+    
+    
+</UserControl>

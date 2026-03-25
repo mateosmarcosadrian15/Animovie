@@ -1,0 +1,40 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Animovie.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="360" d:DesignHeight="220"
+             x:Class="Animovie.Views.Dialogs.FinalizarSiluetas"
+             x:DataType="vm:SiluetasAppModel">
+    
+    <Design.DataContext>
+        <vm:SiluetasAppModel/>
+    </Design.DataContext>
+    
+    <Grid Background="White"
+          RowDefinitions="*,80">
+        <Image Grid.Row="0" Source="avares://Animovie/Assets/icono.png"/>
+        <StackPanel Grid.Row="1" Orientation="Horizontal"
+                    HorizontalAlignment="Center">
+            <!-- Boton Volver Inicio -->
+            <Button Theme="{StaticResource MaterialOutlineButton}" 
+                    Classes="light" Content="Volver al Inicio" 
+                    ToolTip.Tip="Pulsa para volver al Menú Inicial"
+                    Margin="10,10,0,0" CornerRadius="30"
+                    FontSize="17" Height="50" Width="160" Background="Black"
+                    BorderBrush="DarkOrange" BorderThickness="5"
+                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                    Command="{Binding }"/>
+            <!-- Boton Reset -->
+            <Button Theme="{StaticResource MaterialOutlineButton}" 
+                    Classes="light" Content="Reiniciar Nivel" 
+                    ToolTip.Tip="Pulsa para Reiniciar el juego"
+                    Margin="10,10,0,0" CornerRadius="30"
+                    FontSize="17" Height="50" Width="150" Background="Black"
+                    BorderBrush="DarkOrange" BorderThickness="5"
+                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                    Command="{Binding CloseDialogHostCommand}"/>
+        </StackPanel>
+    </Grid>
+    
+</UserControl>

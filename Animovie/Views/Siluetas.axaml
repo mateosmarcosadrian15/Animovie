@@ -1,0 +1,297 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Animovie.ViewModels"
+             xmlns:dialogHostAvalonia="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             Width="800" Height="450"
+             x:Class="Animovie.Views.Siluetas"
+             x:DataType="vm:SiluetasAppModel" Background="Red">
+    
+    <Design.DataContext>
+        <vm:SiluetasAppModel/>
+    </Design.DataContext>
+    
+    <Grid >
+        <Border Background="Black" CornerRadius="30"
+                Width="770" Height="430">
+            <Border CornerRadius="25"
+                    Width="750" Height="410">
+                <Border.Background>
+                    <ImageBrush Source="avares://Animovie/Assets/fondo2.png"
+                                Stretch="UniformToFill"/>
+                </Border.Background>
+                <!-- 13 Columns y 8 Rows -->
+                <Grid ShowGridLines="True"
+                      ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*"
+                      RowDefinitions="*,*,*,*,*,*,*,*,*,*,*">
+                    
+                    <dialogHostAvalonia:DialogHost Identifier="final1"
+                                                   CloseOnClickAway="False"
+                                                   ZIndex="1"
+                                                   Grid.Column="0"
+                                                   Grid.Row="0"
+                                                   Grid.ColumnSpan="18"
+                                                   Grid.RowSpan="11">
+                        <dialogHostAvalonia:DialogHost.Content/>
+                    </dialogHostAvalonia:DialogHost>
+                    
+                    <!-- Boton Volver Inicio -->
+                    <Button Grid.Column="0" Grid.Row="0" Theme="{StaticResource MaterialOutlineButton}" 
+                            Classes="light" Content="Volver" 
+                            ToolTip.Tip="Pulsa para volver al Menú Inicial"
+                            Margin="10,10,0,0" CornerRadius="30"
+                            FontSize="17" Height="50" Width="100" Background="Black"
+                            BorderBrush="DarkOrange" BorderThickness="5"
+                            Command="{Binding NavegarInicioCommand}"
+                            HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    
+                    <!-- Boton Que tiene que hacer -->
+                    <Button Grid.Column="4" Grid.Row="0" Theme="{StaticResource MaterialOutlineButton}" 
+                            Classes="light" Content="Coloca las imagenes según su categoria  0/6" 
+                            ToolTip.Tip="Pulsa para Reiniciar el juego"
+                            Margin="10,10,0,0" CornerRadius="30"
+                            FontSize="17" Height="50" Width="400" Background="Black"
+                            BorderBrush="DarkOrange" BorderThickness="5"
+                            HorizontalAlignment="Left" VerticalAlignment="Top"
+                            Command="{Binding OpenDialogHostCommand}"/>
+                    
+                    <!-- Cajas para mover las figuras -->
+                    <!-- Caja Ciencia Ficcion -->
+                    <Border Name="CienciaFiccion" Grid.Column="14" Grid.Row="3" 
+                            Width="200" Height="150" CornerRadius="30">
+                        <Border.Background>
+                            <ImageBrush Source="avares://Animovie/Assets/caja1.png"
+                                        Stretch="UniformToFill"/>
+                        </Border.Background>
+                    </Border>
+                    
+                    <!-- Caja Animacion -->
+                    <Border Name="animacion" Grid.Column="14" Grid.Row="8" 
+                            Width="200" Height="150" CornerRadius="30">
+                        <Border.Background>
+                            <ImageBrush Source="avares://Animovie/Assets/caja2.png"
+                                        Stretch="UniformToFill"/>
+                        </Border.Background>
+                    </Border>
+                    
+                    <!-- Figura 1: Star Wars -->
+                    <Thumb Name="SW"
+                           ZIndex="1"
+                           Grid.Column="1"
+                           Grid.Row="3"
+                           Grid.ColumnSpan="3"
+                           Grid.RowSpan="3"
+                           Width="120"
+                           Height="120">
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="Tapped">
+                                <InvokeCommandAction CommandParameter="l"
+                                                     Command="{Binding TapCommand}" />
+                            </EventTriggerBehavior>
+                            <EventTriggerBehavior EventName="DragDelta">
+                                <InvokeCommandAction PassEventArgsToCommand="True"
+                                                     Command="{Binding ScrollCommand}" />
+                            </EventTriggerBehavior>
+                            <EventTriggerBehavior EventName="DragCompleted">
+                                <InvokeCommandAction PassEventArgsToCommand="True"
+                                                     Command="{Binding DragCompletedCommand}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
+                        <Thumb.Template>
+                            <ControlTemplate>
+                                <Border CornerRadius="20">
+                                    <Border.Background>
+                                        <ImageBrush Source="avares://Animovie/Assets/Star_Wars.png" />
+                                    </Border.Background>
+
+                                </Border>
+                            </ControlTemplate>
+                        </Thumb.Template>
+                    </Thumb>
+                    
+                    <!-- Figura 2: Spider-Man -->
+                    <Thumb Name="SP"
+                           ZIndex="1"
+                           Grid.Column="4"
+                           Grid.Row="3"
+                           Grid.ColumnSpan="3"
+                           Grid.RowSpan="3"
+                           Width="120"
+                           Height="120"
+                           Margin="10,0,10,0">
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="Tapped">
+                                <InvokeCommandAction CommandParameter="l"
+                                                     Command="{Binding TapCommand}" />
+                            </EventTriggerBehavior>
+                            <EventTriggerBehavior EventName="DragDelta">
+                                <InvokeCommandAction PassEventArgsToCommand="True"
+                                                     Command="{Binding ScrollCommand}" />
+                            </EventTriggerBehavior>
+                            <EventTriggerBehavior EventName="DragCompleted">
+                                <InvokeCommandAction PassEventArgsToCommand="True"
+                                                     Command="{Binding DragCompletedCommand}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
+                        <Thumb.Template>
+                            <ControlTemplate>
+                                <Border CornerRadius="20">
+                                    <Border.Background>
+                                        <ImageBrush Source="avares://Animovie/Assets/spiderman.png" />
+                                    </Border.Background>
+
+                                </Border>
+                            </ControlTemplate>
+                        </Thumb.Template>
+                    </Thumb>
+                    
+                    <!-- Figura 3: Cars -->
+                    <Thumb Name="C"
+                           ZIndex="1"
+                           Grid.Column="7"
+                           Grid.Row="3"
+                           Grid.ColumnSpan="3"
+                           Grid.RowSpan="3"
+                           Width="120"
+                           Height="120">
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="Tapped">
+                                <InvokeCommandAction CommandParameter="l"
+                                                     Command="{Binding TapCommand}" />
+                            </EventTriggerBehavior>
+                            <EventTriggerBehavior EventName="DragDelta">
+                                <InvokeCommandAction PassEventArgsToCommand="True"
+                                                     Command="{Binding ScrollCommand}" />
+                            </EventTriggerBehavior>
+                            <EventTriggerBehavior EventName="DragCompleted">
+                                <InvokeCommandAction PassEventArgsToCommand="True"
+                                                     Command="{Binding DragCompletedCommand}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
+                        <Thumb.Template>
+                            <ControlTemplate>
+                                <Border CornerRadius="20">
+                                    <Border.Background>
+                                        <ImageBrush Source="avares://Animovie/Assets/cars.png" />
+                                    </Border.Background>
+
+                                </Border>
+                            </ControlTemplate>
+                        </Thumb.Template>
+                    </Thumb>
+                    
+                    <!-- Figura 4: Regreso al Futuro -->
+                    <Thumb Name="BF"
+                           ZIndex="1"
+                           Grid.Column="1"
+                           Grid.Row="7"
+                           Grid.ColumnSpan="3"
+                           Grid.RowSpan="3"
+                           Width="120"
+                           Height="120">
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="Tapped">
+                                <InvokeCommandAction CommandParameter="l"
+                                                     Command="{Binding TapCommand}" />
+                            </EventTriggerBehavior>
+                            <EventTriggerBehavior EventName="DragDelta">
+                                <InvokeCommandAction PassEventArgsToCommand="True"
+                                                     Command="{Binding ScrollCommand}" />
+                            </EventTriggerBehavior>
+                            <EventTriggerBehavior EventName="DragCompleted">
+                                <InvokeCommandAction PassEventArgsToCommand="True"
+                                                     Command="{Binding DragCompletedCommand}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
+                        <Thumb.Template>
+                            <ControlTemplate>
+                                <Border CornerRadius="20">
+                                    <Border.Background>
+                                        <ImageBrush Source="avares://Animovie/Assets/regreso_futuro.png" />
+                                    </Border.Background>
+
+                                </Border>
+                            </ControlTemplate>
+                        </Thumb.Template>
+                    </Thumb>
+                    
+                    <!-- Figura 5: Toy Story -->
+                    <Thumb Name="TS"
+                           ZIndex="1"
+                           Grid.Column="4"
+                           Grid.Row="7"
+                           Grid.ColumnSpan="3"
+                           Grid.RowSpan="3"
+                           Width="120"
+                           Height="120">
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="Tapped">
+                                <InvokeCommandAction CommandParameter="l"
+                                                     Command="{Binding TapCommand}" />
+                            </EventTriggerBehavior>
+                            <EventTriggerBehavior EventName="DragDelta">
+                                <InvokeCommandAction PassEventArgsToCommand="True"
+                                                     Command="{Binding ScrollCommand}" />
+                            </EventTriggerBehavior>
+                            <EventTriggerBehavior EventName="DragCompleted">
+                                <InvokeCommandAction PassEventArgsToCommand="True"
+                                                     Command="{Binding DragCompletedCommand}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
+                        <Thumb.Template>
+                            <ControlTemplate>
+                                <Border CornerRadius="20">
+                                    <Border.Background>
+                                        <ImageBrush Source="avares://Animovie/Assets/toy_story.png" />
+                                    </Border.Background>
+
+                                </Border>
+                            </ControlTemplate>
+                        </Thumb.Template>
+                    </Thumb>
+                    
+                    <!-- Figura 6: Marvel -->
+                    <Thumb Name="M"
+                           ZIndex="1"
+                           Grid.Column="7"
+                           Grid.Row="7"
+                           Grid.ColumnSpan="3"
+                           Grid.RowSpan="3"
+                           Width="120"
+                           Height="120">
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="Tapped">
+                                <InvokeCommandAction CommandParameter="l"
+                                                     Command="{Binding TapCommand}" />
+                            </EventTriggerBehavior>
+                            <EventTriggerBehavior EventName="DragDelta">
+                                <InvokeCommandAction PassEventArgsToCommand="True"
+                                                     Command="{Binding ScrollCommand}" />
+                            </EventTriggerBehavior>
+                            <EventTriggerBehavior EventName="DragCompleted">
+                                <InvokeCommandAction PassEventArgsToCommand="True"
+                                                     Command="{Binding DragCompletedCommand}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
+                        <Thumb.Template>
+                            <ControlTemplate>
+                                <Border CornerRadius="20">
+                                    <Border.Background>
+                                        <ImageBrush Source="avares://Animovie/Assets/marvel.png" />
+                                    </Border.Background>
+
+                                </Border>
+                            </ControlTemplate>
+                        </Thumb.Template>
+                    </Thumb>
+                    
+                    
+                    
+                </Grid>
+            </Border>
+        </Border>    
+    </Grid>
+    
+</UserControl>

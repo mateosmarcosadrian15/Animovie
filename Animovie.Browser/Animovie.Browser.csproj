@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+    <PropertyGroup>
+        <TargetFramework>net10.0-browser</TargetFramework>
+        <OutputType>Exe</OutputType>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="AsyncImageLoader.Avalonia" />
+        <PackageReference Include="Avalonia.Browser"/>
+        <PackageReference Include="Avalonia.Themes.Fluent" />
+        <PackageReference Include="DialogHost.Avalonia" />
+        <PackageReference Include="Duende.IdentityModel.OidcClient" />
+        <PackageReference Include="FluentAvaloniaUI" />
+        <PackageReference Include="Material.Avalonia" />
+        <PackageReference Include="Material.Avalonia.DataGrid" />
+        <PackageReference Include="Material.Avalonia.Dialogs" />
+        <PackageReference Include="Material.Icons.Avalonia" />
+        <PackageReference Include="Microsoft.DotNet.HotReload.WebAssembly.Browser" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Newtonsoft.Json" />
+        <PackageReference Include="Xaml.Behaviors.Avalonia" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Animovie\Animovie.csproj"/>
+    </ItemGroup>
+</Project>

@@ -1,0 +1,22 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Animovie"
+             xmlns:themes="clr-namespace:Material.Styles.Themes;assembly=Material.Styles"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:dialogHostAvalonia="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
+             xmlns:styling1="clr-namespace:FluentAvalonia.Styling;assembly=FluentAvalonia"
+             x:Class="Animovie.App"
+             RequestedThemeVariant="Default">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+             <Application.Styles>
+                 <FluentTheme />
+                 <dialogHostAvalonia:DialogHostStyles/>
+                 <styling1:FluentAvaloniaTheme/>
+                 <themes:MaterialTheme BaseTheme="Dark" PrimaryColor="Orange" />
+             </Application.Styles>
+</Application>
