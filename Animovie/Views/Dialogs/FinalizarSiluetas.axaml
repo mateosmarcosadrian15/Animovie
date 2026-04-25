@@ -24,7 +24,7 @@
                     FontSize="17" Height="50" Width="160" Background="Black"
                     BorderBrush="DarkOrange" BorderThickness="5"
                     HorizontalAlignment="Left" VerticalAlignment="Top"
-                    Command="{Binding }"/>
+                    Command="{Binding NavegarInicioCommand}"/>
             <!-- Boton Reset -->
             <Button Theme="{StaticResource MaterialOutlineButton}" 
                     Classes="light" Content="Reiniciar Nivel" 
@@ -33,7 +33,7 @@
                     FontSize="17" Height="50" Width="150" Background="Black"
                     BorderBrush="DarkOrange" BorderThickness="5"
                     HorizontalAlignment="Left" VerticalAlignment="Top"
-                    Command="{Binding CloseDialogHostCommand}"/>
+                    Command="{Binding ReiniciarTodoCommand}"/>
         </StackPanel>
     </Grid>
     
